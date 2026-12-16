@@ -1,0 +1,28 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Client negotiation practice API"
+readme = "README.md"
+authors = [
+    { name = "Hidayat Ullah", email = "hidayatullah.official22@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.168.0",
+    "langchain>=1.6.0",
+    "langchain-openai>=1.8.9",
+    "langgraph-checkpoint-postgres>=3.3.0",
+    "psycopg[binary,pool]>=3.3.10",
+    "pydantic-settings>=2.16.4",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[project.scripts]
+backend = "backend.main:main"
+
+[tool.fastapi]
+entrypoint = "backend.main:app"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
